@@ -48,3 +48,60 @@
 | Логирование | Napier |
 | Тесты | kotlin.test, Ktor MockEngine, kotlinx-coroutines-test, Turbine |
 
+
+## Dockerized Android Build
+
+Проект CineSwipe поддерживает сборку Android-приложения в Docker-контейнере.
+
+### Требования
+
+- Windows 11, Linux или macOS
+- Docker Desktop с поддержкой Docker Compose (для Windows)
+- Git
+
+В Docker-образе используются:
+- Eclipse Temurin JDK 25
+- Android SDK
+- Android SDK Platform 37.0
+- Android Platform Tools
+
+### Сборка проекта
+
+Сначала соберите Docker-образ:
+
+```bash
+docker build -t cineswipe-android-builder .
+```
+
+Затем запустите сборку и проверку APK:
+
+```bash
+docker compose up
+```
+
+### Сервисы Docker Compose
+
+- `android-builder` — собирает Android-приложение с помощью Gradle.
+- `artifact-checker` — проверяет наличие APK, его размер и вычисляет SHA-256.
+
+Для просмотра журналов проверки:
+
+```bash
+docker compose logs artifact-checker
+```
+
+Для просмотра состояния контейнеров:
+
+```bash
+docker compose ps -a
+```
+
+### Результат сборки
+
+Собранный APK сохраняется в рабочем каталоге проекта:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+Проверяющий сервис подтверждает наличие непустого APK и выводит его контрольную сумму SHA-256.
