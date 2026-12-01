@@ -1,0 +1,40 @@
+
+services:
+  android-builder:
+    image: cineswipe-android-builder
+    container_name: cineswipe-builder
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - gradle-cache:/root/.gradle
+    command:
+      - java
+      - -classpath
+      - gradle/wrapper/gradle-wrapper.jar
+      - org.gradle.wrapper.GradleWrapperMain
+      - assembleDebug
+
+  artifact-checker:
+    image: cineswipe-android-builder
+    container_name: cineswipe-artifact-checker
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    depends_on:
+      android-builder:
+        condition: service_completed_successfully
+    command:
+      - bash
+      - -c
+      - |
+        APK="app/build/outputs/apk/debug/app-debug.apk"
+        if [ ! -s "$${APK}" ]; then
+          echo "ERROR: APK missing or empty"
+          exit 1
+        fi
+        echo "APK exists and is not empty"
+        ls -lh "$${APK}"
+        sha256sum "$${APK}"
+
+volumes:
+  gradle-cache:
