@@ -8,10 +8,6 @@ plugins {
 }
 
 kotlin {
-
-    // Target declarations - add or remove as needed below. These define
-    // which platforms this KMP module supports.
-    // See: https://kotlinlang.org/docs/multiplatform-discover-project.html#targets
     android {
         namespace = "com.example.cineswipe.shared"
         compileSdk {
@@ -29,13 +25,6 @@ kotlin {
         }
     }
 
-    // For iOS targets, this is also where you should
-    // configure native binary output. For more information, see:
-    // https://kotlinlang.org/docs/multiplatform-build-native-binaries.html#build-xcframeworks
-
-    // A step-by-step guide on how to include this library in an XCode
-    // project can be found here:
-    // https://developer.android.com/kotlin/multiplatform/migrate
     val xcfName = "sharedKit"
 
     iosX64 {
@@ -56,11 +45,6 @@ kotlin {
         }
     }
 
-    // Source set declarations.
-    // Declaring a target automatically creates a source set with the same name. By default, the
-    // Kotlin Gradle Plugin creates additional source sets that depend on each other, since it is
-    // common to share sources between related targets.
-    // See: https://kotlinlang.org/docs/multiplatform-hierarchy.html
     sourceSets {
         commonMain {
             dependencies {
@@ -73,7 +57,6 @@ kotlin {
                 implementation(libs.ktor.client.content.negotiation)
                 implementation(libs.ktor.serialization.kotlinx.json)
                 implementation(libs.kotlinx.serialization.json)
-                // Add KMP dependencies here
             }
         }
 
@@ -104,35 +87,36 @@ kotlin {
 
         iosMain {
             dependencies {
-                // Add iOS-specific dependencies here. This a source set created by Kotlin Gradle
-                // Plugin (KGP) that each specific iOS target (e.g., iosX64) depends on as
-                // part of KMP’s default source set hierarchy. Note that this source set depends
-                // on common by default and will correctly pull the iOS artifacts of any
-                // KMP dependencies declared in commonMain.
+                // iOS-specific dependencies
             }
         }
     }
 }
 
+// Detekt configuration
 detekt {
-    // В 2.0-alpha настройки могут быть ленивыми, но базовый конфиг работает
     buildUponDefaultConfig = true
+    baseline = file("detekt-baseline.xml")
 }
 
-// Настраиваем задачу detekt, чтобы она видела исходники KMP
-tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
-    // Указываем папки, где лежит наш код
-    setSource(files(
-        "src/commonMain/kotlin",
-        "src/androidMain/kotlin",
-        "src/iosMain/kotlin",
-        "src/commonTest/kotlin",
-        "src/androidUnitTest/kotlin"
-    ))
+// Shared source directories for analysis and baseline generation
+val detektSources = files(
+    "src/commonMain/kotlin",
+    "src/androidMain/kotlin",
+    "src/iosMain/kotlin",
+    "src/commonTest/kotlin",
+    "src/androidHostTest/kotlin"
+)
 
-    // Настройки по умолчанию (чтобы правила работали)
+// Configure the general static analysis task
+tasks.named<dev.detekt.gradle.Detekt>("detekt") {
+    setSource(detektSources)
     buildUponDefaultConfig = true
-
-    // Указываем версию Java, чтобы избежать ошибки с Java 25
     jvmTarget = "17"
+}
+
+// Configure baseline generation using the same source directories
+tasks.named<dev.detekt.gradle.DetektCreateBaselineTask>("detektBaseline") {
+    setSource(detektSources)
+    buildUponDefaultConfig = true
 }
