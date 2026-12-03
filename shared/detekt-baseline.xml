@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>FunctionNaming:ExampleUnitTest.kt:ExampleUnitTest$@Test fun addition_isCorrect</ID>
+    <ID>FunctionOnlyReturningConstant:Greeting.kt:fun greet: String</ID>
+    <ID>MagicNumber:Clock.ios.kt:1000</ID>
+    <ID>MagicNumber:ErrorMapper.kt:401</ID>
+    <ID>MagicNumber:ErrorMapper.kt:404</ID>
+    <ID>MagicNumber:ErrorMapper.kt:429</ID>
+    <ID>MagicNumber:ErrorMapper.kt:500</ID>
+    <ID>MagicNumber:ErrorMapper.kt:599</ID>
+    <ID>MagicNumber:ExampleUnitTest.kt:ExampleUnitTest$4</ID>
+    <ID>MagicNumber:LogFormatter.kt:LogFormatter$3</ID>
+    <ID>MaxLineLength:ErrorMapper.kt:is HttpRequestTimeoutException, is ConnectTimeoutException, is SocketTimeoutException, is IOException -&gt; AppException(AppError.NoNetwork, this)</ID>
+    <ID>NewLineAtEndOfFile:AppError.kt:com.example.cineswipe.shared.core.AppError.kt</ID>
+    <ID>NewLineAtEndOfFile:AppResult.kt:com.example.cineswipe.shared.core.AppResult.kt</ID>
+    <ID>NewLineAtEndOfFile:AppResultTest.kt:com.example.cineswipe.shared.core.AppResultTest.kt</ID>
+    <ID>NewLineAtEndOfFile:BaseViewModel.kt:com.example.cineswipe.shared.presentation.base.BaseViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:BaseViewModelTest.kt:com.example.cineswipe.shared.presentation.base.BaseViewModelTest.kt</ID>
+    <ID>NewLineAtEndOfFile:Clock.android.kt:com.example.cineswipe.shared.core.Clock.android.kt</ID>
+    <ID>NewLineAtEndOfFile:Clock.ios.kt:com.example.cineswipe.shared.core.Clock.ios.kt</ID>
+    <ID>NewLineAtEndOfFile:Clock.kt:com.example.cineswipe.shared.core.Clock.kt</ID>
+    <ID>NewLineAtEndOfFile:DefaultDispatcherProvider.kt:com.example.cineswipe.shared.core.DefaultDispatcherProvider.kt</ID>
+    <ID>NewLineAtEndOfFile:DispatcherProvider.kt:com.example.cineswipe.shared.core.DispatcherProvider.kt</ID>
+    <ID>NewLineAtEndOfFile:DispatcherProviderTest.kt:com.example.cineswipe.shared.core.DispatcherProviderTest.kt</ID>
+    <ID>NewLineAtEndOfFile:Dispatchers.android.kt:com.example.cineswipe.shared.core.Dispatchers.android.kt</ID>
+    <ID>NewLineAtEndOfFile:Dispatchers.ios.kt:com.example.cineswipe.shared.core.Dispatchers.ios.kt</ID>
+    <ID>NewLineAtEndOfFile:Dispatchers.kt:com.example.cineswipe.shared.core.Dispatchers.kt</ID>
+    <ID>NewLineAtEndOfFile:ErrorMapper.kt:com.example.cineswipe.shared.data.remote.ErrorMapper.kt</ID>
+    <ID>NewLineAtEndOfFile:ErrorMapperTest.kt:com.example.cineswipe.shared.data.remote.ErrorMapperTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt:com.example.cineswipe.shared.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:Koin.kt:com.example.cineswipe.shared.di.Koin.kt</ID>
+    <ID>NewLineAtEndOfFile:KoinModulesTest.kt:com.example.cineswipe.shared.di.KoinModulesTest.kt</ID>
+    <ID>NewLineAtEndOfFile:LogFormatter.kt:com.example.cineswipe.shared.core.LogFormatter.kt</ID>
+    <ID>NewLineAtEndOfFile:LogFormatterTest.kt:com.example.cineswipe.shared.core.LogFormatterTest.kt</ID>
+    <ID>NewLineAtEndOfFile:LogSanitizer.kt:com.example.cineswipe.shared.core.LogSanitizer.kt</ID>
+    <ID>NewLineAtEndOfFile:LogSanitizerTest.kt:com.example.cineswipe.shared.core.LogSanitizerTest.kt</ID>
+    <ID>NewLineAtEndOfFile:Logger.kt:com.example.cineswipe.shared.core.Logger.kt</ID>
+    <ID>NewLineAtEndOfFile:NapierLogger.kt:com.example.cineswipe.shared.core.NapierLogger.kt</ID>
+    <ID>NewLineAtEndOfFile:NapierLoggerTest.kt:com.example.cineswipe.shared.core.NapierLoggerTest.kt</ID>
+    <ID>NewLineAtEndOfFile:Platform.android.kt:com.example.cineswipe.shared.Platform.android.kt</ID>
+    <ID>NewLineAtEndOfFile:Platform.ios.kt:com.example.cineswipe.shared.Platform.ios.kt</ID>
+    <ID>NewLineAtEndOfFile:Platform.kt:com.example.cineswipe.shared.Platform.kt</ID>
+    <ID>NewLineAtEndOfFile:RunCatchingApp.kt:com.example.cineswipe.shared.core.RunCatchingApp.kt</ID>
+    <ID>NewLineAtEndOfFile:SetupSmokeTest.kt:com.example.cineswipe.shared.SetupSmokeTest.kt</ID>
+    <ID>NewLineAtEndOfFile:TestDispatcherProvider.kt:com.example.cineswipe.shared.core.TestDispatcherProvider.kt</ID>
+    <ID>NewLineAtEndOfFile:UiContract.kt:com.example.cineswipe.shared.presentation.base.UiContract.kt</ID>
+    <ID>TooGenericExceptionCaught:RunCatchingApp.kt:e: Throwable</ID>
+    <ID>WildcardImport:ErrorMapperTest.kt:import io.ktor.http.*</ID>
+  </CurrentIssues>
+</SmellBaseline>
