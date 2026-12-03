@@ -3,6 +3,8 @@ plugins {
     alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.android.lint)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.detekt)
+    alias(libs.plugins.kover)
 }
 
 kotlin {
@@ -110,5 +112,27 @@ kotlin {
             }
         }
     }
+}
 
+detekt {
+    // В 2.0-alpha настройки могут быть ленивыми, но базовый конфиг работает
+    buildUponDefaultConfig = true
+}
+
+// Настраиваем задачу detekt, чтобы она видела исходники KMP
+tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
+    // Указываем папки, где лежит наш код
+    setSource(files(
+        "src/commonMain/kotlin",
+        "src/androidMain/kotlin",
+        "src/iosMain/kotlin",
+        "src/commonTest/kotlin",
+        "src/androidUnitTest/kotlin"
+    ))
+
+    // Настройки по умолчанию (чтобы правила работали)
+    buildUponDefaultConfig = true
+
+    // Указываем версию Java, чтобы избежать ошибки с Java 25
+    jvmTarget = "17"
 }

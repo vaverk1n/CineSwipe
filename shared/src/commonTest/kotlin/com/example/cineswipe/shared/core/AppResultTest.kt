@@ -208,7 +208,7 @@ class AppResultTest {
     }
 
     @Test
-    fun `when runCatchingApp catches AppException, then it returns Failure with original error`() {
+    fun `when runCatchingApp catches AppException then it returns Failure with original error`() {
         val result = runCatchingApp { throw AppException(AppError.NotFound) }
 
         assertTrue(result is AppResult.Failure)

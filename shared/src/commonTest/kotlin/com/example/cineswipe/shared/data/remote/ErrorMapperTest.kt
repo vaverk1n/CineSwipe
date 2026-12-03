@@ -32,56 +32,56 @@ class ErrorMapperTest {
     }
 
     @Test
-    fun `when status is 401, then Unauthorized`() = runTest {
+    fun `when status is 401 then Unauthorized`() = runTest {
         assertEquals(AppError.Unauthorized, errorFor(HttpStatusCode.Unauthorized))
     }
 
     @Test
-    fun `when status is 404, then NotFound`() = runTest {
+    fun `when status is 404 then NotFound`() = runTest {
         assertEquals(AppError.NotFound, errorFor(HttpStatusCode.NotFound))
     }
 
     @Test
-    fun `when status is 429 with numeric Retry-After, then RateLimited with seconds`() = runTest {
+    fun `when status is 429 with numeric Retry-After then RateLimited with seconds`() = runTest {
         val error = errorFor(HttpStatusCode.TooManyRequests, headersOf(HttpHeaders.RetryAfter, "7"))
         assertEquals(AppError.RateLimited(7), error)
     }
 
     @Test
-    fun `when status is 429 without Retry-After, then RateLimited with null`() = runTest {
+    fun `when status is 429 without Retry-After then RateLimited with null`() = runTest {
         assertEquals(AppError.RateLimited(null), errorFor(HttpStatusCode.TooManyRequests))
     }
 
     @Test
-    fun `when status is 429 with non-numeric Retry-After, then RateLimited with null`() = runTest {
+    fun `when status is 429 with non-numeric Retry-After then RateLimited with null`() = runTest {
         val error = errorFor(HttpStatusCode.TooManyRequests, headersOf(HttpHeaders.RetryAfter, "Wed, 21 Oct 2026"))
         assertEquals(AppError.RateLimited(null), error)
     }
 
     @Test
-    fun `when status is 500, then Server`() = runTest {
+    fun `when status is 500 then Server`() = runTest {
         assertEquals(AppError.Server(500), errorFor(HttpStatusCode.InternalServerError))
     }
 
     @Test
-    fun `when status is other 4xx, then Unknown`() = runTest {
+    fun `when status is other 4xx then Unknown`() = runTest {
         val customStatus = HttpStatusCode(418, "I'm a teapot")
         assertTrue(errorFor(customStatus) is AppError.Unknown)
     }
     @Test
-    fun `when SerializationException, then Parse`() {
+    fun `when SerializationException then Parse`() {
         val error = SerializationException("bad json").toAppException().error
         assertEquals(AppError.Parse, error)
     }
 
     @Test
-    fun `when IOException, then NoNetwork`() {
+    fun `when IOException then NoNetwork`() {
         val error = IOException("no route").toAppException().error
         assertEquals(AppError.NoNetwork, error)
     }
 
     @Test
-    fun `when runCatchingApp catches AppException, then it returns Failure with correct error`() {
+    fun `when runCatchingApp catches AppException then it returns Failure with correct error`() {
         val result = runCatchingApp { throw AppException(AppError.NotFound) }
         assertTrue(result is AppResult.Failure)
         assertEquals(AppError.NotFound, result.error)
