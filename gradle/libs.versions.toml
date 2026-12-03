@@ -21,6 +21,7 @@ navigation = "2.9.5"
 serialization = "1.11.0"
 ktor = "3.6.1"
 detekt = "2.0.0-alpha.3"
+kover = "0.9.11"
 
 
 [libraries]
@@ -71,3 +72,4 @@ android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.
 android-lint = { id = "com.android.lint", version.ref = "agp" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
+kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
