@@ -7,34 +7,68 @@ services:
     volumes:
       - .:/workspace
       - gradle-cache:/root/.gradle
+      - apk-data:/artifacts
+    networks:
+      - cineswipe-build
     command:
-      - java
-      - -classpath
-      - gradle/wrapper/gradle-wrapper.jar
-      - org.gradle.wrapper.GradleWrapperMain
-      - assembleDebug
+      - bash
+      - -ec
+      - |
+        java -classpath gradle/wrapper/gradle-wrapper.jar \
+          org.gradle.wrapper.GradleWrapperMain assembleDebug
+
+        cp app/build/outputs/apk/debug/app-debug.apk /artifacts/app-debug.apk
+        echo "APK saved to persistent volume"
+
+  artifact-server:
+    image: nginx:alpine
+    container_name: cineswipe-artifact-server
+    volumes:
+      - apk-data:/usr/share/nginx/html:ro
+    ports:
+      - "127.0.0.1:8080:80"
+    networks:
+      - cineswipe-build
+    depends_on:
+      android-builder:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [ "CMD", "wget", "--spider", "-q", "http://127.0.0.1/app-debug.apk" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
 
   artifact-checker:
     image: cineswipe-android-builder
     container_name: cineswipe-artifact-checker
-    working_dir: /workspace
-    volumes:
-      - .:/workspace
+    networks:
+      - cineswipe-build
     depends_on:
-      android-builder:
-        condition: service_completed_successfully
+      artifact-server:
+        condition: service_healthy
     command:
       - bash
-      - -c
+      - -ec
       - |
-        APK="app/build/outputs/apk/debug/app-debug.apk"
+        APK="/tmp/app-debug.apk"
+        URL="http://artifact-server/app-debug.apk"
+
+        echo "Downloading APK from $${URL}"
+        wget --timeout=10 --tries=1 -O "$${APK}" "$${URL}"
+
         if [ ! -s "$${APK}" ]; then
           echo "ERROR: APK missing or empty"
           exit 1
         fi
-        echo "APK exists and is not empty"
+
+        echo "APK downloaded successfully"
         ls -lh "$${APK}"
         sha256sum "$${APK}"
 
 volumes:
   gradle-cache:
+  apk-data:
+
+networks:
+  cineswipe-build:
+    driver: bridge
