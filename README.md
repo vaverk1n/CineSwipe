@@ -51,6 +51,8 @@
 
 ## Dockerized Android Build
 
+Для установки готового учебного APK см. [INSTALL.md](INSTALL.md). Воспроизводимая сборка и проверка контрольной суммы описаны в [BUILD.md](BUILD.md).
+
 Проект CineSwipe поддерживает сборку Android-приложения в Docker-контейнере.
 
 ### Требования
@@ -82,7 +84,8 @@ docker compose up
 ### Сервисы Docker Compose
 
 - `android-builder` — собирает Android-приложение с помощью Gradle.
-- `artifact-checker` — проверяет наличие APK, его размер и вычисляет SHA-256.
+- `artifact-server` — публикует APK из тома `apk-data` по адресу `http://127.0.0.1:8080/app-debug.apk`.
+- `artifact-checker` — скачивает APK по HTTP, проверяет размер и вычисляет SHA-256.
 
 Для просмотра журналов проверки:
 
